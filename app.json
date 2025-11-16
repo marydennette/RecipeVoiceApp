@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "RecipeVoiceApp",
+    "slug": "recipevoiceapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF"}
+        }
+    },
+    "plugins": [
+      "expo-speech",
+      "@react-native-firebase/app"
+    ]
+  }
