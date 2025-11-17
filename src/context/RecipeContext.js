@@ -82,7 +82,7 @@ const getUserRecipeCount = (userId) => {
       try {
         const firebaseRecipe = await addRecipe(recipeData);
         console.log('Recipe added to Firebase:', firebaseRecipe);
-      } catch (firebaseError) {
+      } catch (fir ebaseError) {
         console.log('Firebase add failed, using local storage:', firebaseError);
       }
 
@@ -91,19 +91,7 @@ const getUserRecipeCount = (userId) => {
         ...recipeData,
         id: Date.now().toString()
       };
-  return (
-  <RecipeContext.Provider value={{ 
-    recipes, 
-    addRecipe, 
-    getVisibleRecipes, 
-    loadRecipes,
-    loading,
-    getRecipeStats,      // ADD THIS
-    getUserRecipeCount   // ADD THIS
-  }}>
-    {children}
-  </RecipeContext.Provider>
-);    
+
       const updatedRecipes = [...recipes, newRecipe];
       setRecipes(updatedRecipes);
       await AsyncStorage.setItem('recipes', JSON.stringify(updatedRecipes));
@@ -138,6 +126,8 @@ const getUserRecipeCount = (userId) => {
       getVisibleRecipes, 
       loadRecipes,
       loading 
+getRecipeStats,
+getUserRecipeCount
     }}>
       {children}
     </RecipeContext.Provider>
