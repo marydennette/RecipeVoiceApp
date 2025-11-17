@@ -15,6 +15,16 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     loadUsersFromStorage();
   }, []);
+// Add email validation
+const validateEmail = (email) => {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+};
+
+// Add password validation
+const validatePassword = (password) => {
+  return password.length >= 6;
+};
 
   const loadUsersFromStorage = async () => {
     try {
@@ -139,7 +149,9 @@ export const AuthProvider = ({ children }) => {
       logout, 
       addFriend, 
       users,
-      loading 
+      loading
+validateEmail,
+validatePassword 
     }}>
       {children}
     </AuthContext.Provider>
