@@ -14,7 +14,20 @@ export const RecipeProvider = ({ children }) => {
   useEffect(() => {
     loadRecipes();
   }, []);
+// Add recipe statistics
+const getRecipeStats = () => {
+  return {
+    totalRecipes: recipes.length,
+    publicRecipes: recipes.filter(r => r.audience === 'public').length,
+    privateRecipes: recipes.filter(r => r.audience === 'private').length,
+    friendsRecipes: recipes.filter(r => r.audience === 'friends').length
+  };
+};
 
+// Add user recipe count
+const getUserRecipeCount = (userId) => {
+  return recipes.filter(recipe => recipe.userId === userId).length;
+};
   const loadRecipes = async () => {
     setLoading(true);
     try {
@@ -78,7 +91,19 @@ export const RecipeProvider = ({ children }) => {
         ...recipeData,
         id: Date.now().toString()
       };
-      
+  return (
+  <RecipeContext.Provider value={{ 
+    recipes, 
+    addRecipe, 
+    getVisibleRecipes, 
+    loadRecipes,
+    loading,
+    getRecipeStats,      // ADD THIS
+    getUserRecipeCount   // ADD THIS
+  }}>
+    {children}
+  </RecipeContext.Provider>
+);    
       const updatedRecipes = [...recipes, newRecipe];
       setRecipes(updatedRecipes);
       await AsyncStorage.setItem('recipes', JSON.stringify(updatedRecipes));
