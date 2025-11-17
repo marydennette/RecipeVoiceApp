@@ -294,7 +294,15 @@ function MainApp({ navigation }) {
           </View>
 
           <Text style={styles.sectionTitle}>Available Recipes ({filteredRecipes.length})</Text>
-          
+          // Add profile section in friends tab
+<Text style={styles.sectionTitle}>My Profile</Text>
+<View style={styles.profileSection}>
+  <Text style={styles.profileName}>👤 {user.name}</Text>
+  <Text style={styles.profileEmail}>📧 {user.email}</Text>
+  <Text>📊 My Recipes: {recipes.filter(r => r.userId === user.id).length}</Text>
+  <Text>👥 My Friends: {user.friends.length}</Text>
+</View>
+
           <FlatList
             data={filteredRecipes}
             keyExtractor={item => item.id}
@@ -662,4 +670,21 @@ const styles = StyleSheet.create({
     marginBottom: 5,
     textAlign: 'center'
   }
+profileSection: {
+  backgroundColor: 'white',
+  padding: 15,
+  borderRadius: 8,
+  borderWidth: 1,
+  borderColor: '#ddd',
+  marginBottom: 15
+},
+profileName: {
+  fontSize: 18,
+  fontWeight: 'bold',
+  marginBottom: 5
+},
+profileEmail: {
+  color: '#666',
+  marginBottom: 10
+}
 });
