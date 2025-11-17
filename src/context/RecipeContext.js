@@ -62,6 +62,20 @@ export const RecipeProvider = ({ children }) => {
     }
   };
 
+// Add recipe search by ingredients
+const searchByIngredients = (ingredient) => {
+  return recipes.filter(recipe => 
+    recipe.ingredients.toLowerCase().includes(ingredient.toLowerCase())
+  );
+};
+
+// Add recipe search by cooking time
+const searchByMaxTime = (maxTime) => {
+  return recipes.filter(recipe => 
+    (recipe.prepTime + recipe.cookTime) <= maxTime
+  );
+};
+
   const addRecipe = async (recipeData) => {
     setLoading(true);
     try {
@@ -112,7 +126,9 @@ export const RecipeProvider = ({ children }) => {
       addRecipe, 
       getVisibleRecipes, 
       loadRecipes,
-      loading 
+      loading
+searchByIngredients,
+searchByMaxTime 
     }}>
       {children}
     </RecipeContext.Provider>
