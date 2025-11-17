@@ -56,6 +56,24 @@ function MainApp({ navigation }) {
 
   // Demo recipes with VOICE SUPPORT
   useEffect(() => {
+    // Add voice repeat feature
+const [lastSpokenRecipe, setLastSpokenRecipe] = useState(null);
+
+const repeatLastRecipe = () => {
+  if (lastSpokenRecipe) {
+    speakRecipe(lastSpokenRecipe);
+    Alert.alert('Voice', 'Repeating last recipe');
+  } else {
+    Alert.alert('Voice', 'No recipe to repeat');
+  }
+};
+
+// Update speakRecipe function to remember last recipe:
+const speakRecipe = (recipe) => {
+  setLastSpokenRecipe(recipe);
+  const text = `Recipe: ${recipe.title}. ${recipe.description}. Ingredients: ${recipe.ingredients}. Instructions: ${recipe.instructions}`;
+  Speech.speak(text, { language: 'en', pitch: 1.0, rate: 0.8 });
+};
     const demoRecipes = [
       {
         id: '1',
@@ -235,6 +253,10 @@ function MainApp({ navigation }) {
             {isLogin ? "Don't have an account? Register" : "Already have an account? Login"}
           </Text>
         </TouchableOpacity>
+        
+        <TouchableOpacity style={styles.repeatButton} onPress={repeatLastRecipe}>
+  <Text>🔁 Repeat</Text>
+</TouchableOpacity>
 
         <View style={styles.features}>
           <Text style={styles.featuresTitle}>🎤 Voice-Guided Cooking</Text>
@@ -662,4 +684,11 @@ const styles = StyleSheet.create({
     marginBottom: 5,
     textAlign: 'center'
   }
+  
+  repeatButton: {
+  backgroundColor: '#FF9800',
+  padding: 8,
+  paddingHorizontal: 12,
+  borderRadius: 5
+}
 });
