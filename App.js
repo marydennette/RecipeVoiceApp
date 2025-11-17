@@ -318,6 +318,17 @@ function MainApp({ navigation }) {
                     <Text>📖 View Details</Text>
                   </TouchableOpacity>
                 </View>
+// Add audience descriptions
+const audienceDescriptions = {
+  public: "Anyone can see this recipe",
+  friends: "Only your friends can see this recipe", 
+  private: "Only you can see this recipe"
+};
+
+// Add this text below each audience option:
+<Text style={styles.audienceDescription}>
+  {audienceDescriptions[newRecipe.audience]}
+</Text>
               </View>
             )}
           />
@@ -662,4 +673,10 @@ const styles = StyleSheet.create({
     marginBottom: 5,
     textAlign: 'center'
   }
+audienceDescription: {
+  fontSize: 12,
+  color: '#666',
+  marginTop: 5,
+  fontStyle: 'italic'
+}
 });
