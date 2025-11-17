@@ -181,6 +181,12 @@ function MainApp({ navigation }) {
       userId: user.id,
       userName: user.name
     };
+<TouchableOpacity 
+  style={[styles.tab, activeTab === 'stats' && styles.activeTab]} 
+  onPress={() => setActiveTab('stats')}
+>
+  <Text>📊 Stats</Text>
+</TouchableOpacity>
     
     setRecipes([...recipes, recipe]);
     setNewRecipe({ title: '', description: '', ingredients: '', instructions: '', prepTime: '', cookTime: '', audience: 'public' });
@@ -277,6 +283,16 @@ function MainApp({ navigation }) {
           <Text>➕ Add Recipe</Text>
         </TouchableOpacity>
       </View>
+{activeTab === 'stats' && (
+  <View style={styles.tabContent}>
+    <Text style={styles.sectionTitle}>My Statistics</Text>
+    <View style={styles.statsCard}>
+      <Text>📝 Total Recipes: {recipes.filter(r => r.userId === user.id).length}</Text>
+      <Text>👥 Friends: {user.friends.length}</Text>
+      <Text>🎤 Voice Usage: Active</Text>
+    </View>
+  </View>
+)}
 
       {/* Home Tab - Recipes with VOICE */}
       {activeTab === 'home' && (
@@ -662,4 +678,11 @@ const styles = StyleSheet.create({
     marginBottom: 5,
     textAlign: 'center'
   }
+statsCard: {
+  backgroundColor: 'white',
+  padding: 15,
+  borderRadius: 8,
+  borderWidth: 1,
+  borderColor: '#ddd'
+}
 });
